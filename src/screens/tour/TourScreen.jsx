@@ -27,7 +27,6 @@ export default function TourScreen() {
         </Text>
       </View>
 
-      {/* Tiêu đề */}
       <Text style={styles.sectionTitle}>Danh sách Tour du lịch</Text>
 
       {/* Loading */}
@@ -47,6 +46,7 @@ export default function TourScreen() {
             onPress={() => navigation.navigate('TourDetail', { id: tour.id })}
           >
             <View style={styles.cardRow}>
+              {/* <Image source={formatImageUrl(tour?.logo)} style={styles.roomImage} /> */}
               <FastImage
                 style={styles.roomImage}
                 source={{

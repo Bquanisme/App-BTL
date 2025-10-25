@@ -6,11 +6,12 @@ import {
   StyleSheet,
   ScrollView,
   Alert,
+  // Image,
 } from 'react-native';
 import { useRoute } from '@react-navigation/native';
+import FastImage from 'react-native-fast-image';
 import api, { formatImageUrl } from '../../api/api';
 import { Button } from 'react-native-paper';
-import FastImage from 'react-native-fast-image';
 import { useDispatch } from 'react-redux';
 
 export default function TourDetail() {
@@ -75,6 +76,7 @@ export default function TourDetail() {
 
   return (
     <ScrollView style={styles.container}>
+      {/* <Image source={formatImageUrl(room?.logo)} style={styles.image} /> */}
       <FastImage
         style={styles.image}
         source={{

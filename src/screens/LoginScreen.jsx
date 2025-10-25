@@ -9,16 +9,37 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../redux/sliceExample';
+import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 export default function ProfileScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const dispatch = useDispatch();
-  const auth = useSelector(state => state.example);
+  const { status } = useSelector(state => state.example);
+  const navigation = useNavigation();
 
-  const handleSubmit = () => {
-    dispatch(login({ email, password, device_token: 'xxx111xxx' }));
+  const handleSubmit = async () => {
+    try {
+      await dispatch(
+        login({ email, password, device_token: 'xxx111xxx' }),
+      ).unwrap();
+
+      Toast.show({
+        type: 'success',
+        text1: 'Đăng nhập thành công 🎉',
+        text2: 'Chào mừng bạn đã đến với ứng dụng của chúng tôi!',
+        position: 'top',
+      });
+    } catch (err) {
+      Toast.show({
+        type: 'error',
+        text1: 'Đăng nhập thất bại!',
+        text2: err || 'Sai tài khoản hoặc mật khẩu.',
+        position: 'top',
+      });
+    }
   };
 
   return (
@@ -47,17 +68,20 @@ export default function ProfileScreen() {
       <TouchableOpacity
         style={styles.btn}
         onPress={handleSubmit}
-        disabled={auth.status === 'loading'}
+        disabled={status === 'loading'}
       >
-        {auth.status === 'loading' ? (
+        {status === 'loading' ? (
           <ActivityIndicator color="#fff" />
         ) : (
           <Text style={styles.btnText}>Đăng nhập</Text>
         )}
       </TouchableOpacity>
 
-      {auth.status === 'success' && <Text style={styles.error}>Đăng nhập thành công!! Chào mừng bạn</Text>}
-      {auth.error && <Text style={styles.error}>{auth.error}</Text>}
+      <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+        <Text style={styles.title2}>
+          Chưa có tài khoản? <Text style={styles.register}>Đăng ký</Text>
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -111,5 +135,16 @@ const styles = StyleSheet.create({
     color: 'green',
     fontWeight: 600,
     textAlign: 'center',
+  },
+  title2: {
+    fontSize: 16,
+    fontWeight: '700',
+    marginBottom: 20,
+    marginTop: 20,
+    paddingLeft: 3,
+  },
+  register: {
+    color: '#007AFF',
+    fontWeight: 'bold',
   },
 });

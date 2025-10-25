@@ -5,10 +5,20 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import BottomNav from './BottomNav';
-import ProfileScreen from '../screens/ProfileScreen';
+import LoginScreen from '../screens/LoginScreen';
+import RegisterScreen from '../screens/RegisterScreen';
 import { setAuthFromStorage } from '../redux/sliceExample';
 
 const Stack = createNativeStackNavigator();
+
+function AuthStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Login" component={LoginScreen} />
+      <Stack.Screen name="Register" component={RegisterScreen} />
+    </Stack.Navigator>
+  );
+}
 
 export default function AppNavigator() {
   const [loading, setLoading] = useState(true);
@@ -53,7 +63,7 @@ export default function AppNavigator() {
         {token ? (
           <Stack.Screen name="HomeMain" component={BottomNav} />
         ) : (
-          <Stack.Screen name="Profile" component={ProfileScreen} />
+          <Stack.Screen name="Login" component={AuthStack} />
         )}
       </Stack.Navigator>
     </NavigationContainer>

@@ -6,13 +6,15 @@ import {
   StyleSheet,
   ScrollView,
   Alert,
+  // Image,
 } from 'react-native';
 import { useRoute } from '@react-navigation/native';
-import FastImage from 'react-native-fast-image';
 import api, { formatImageUrl } from '../../api/api';
 import { Button } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
 import { postCheckTour } from '../../redux/sliceExample';
+import Toast from 'react-native-toast-message';
+import FastImage from 'react-native-fast-image';
 
 export default function TourDetail() {
   const route = useRoute();
@@ -26,32 +28,45 @@ export default function TourDetail() {
   console.log(id, user.id)
 
   const handleSubmitCheck = async () => {
-    Alert.alert(
-      'Xác nhận đặt hàng',
-      'Bạn có chắc muốn đặt hàng?',
-      [
-        { text: 'Hủy', style: 'cancel' },
-        {
-          text: 'Đặt hàng',
-          style: 'default',
-          onPress: async () => {
-            try {
-              await dispatch(
-                postCheckTour({
-                  id_room: id,
-                  id_user: user?.id,
-                }),
-              );
-              // navigation.navigate('Profile');
-            } catch (err) {
-              Alert.alert('Lỗi', 'Đặt hàng thất bại. Vui lòng thử lại.');
-            }
-          },
+  Alert.alert(
+    'Xác nhận đặt hàng',
+    'Bạn có chắc muốn đặt hàng?',
+    [
+      { text: 'Hủy', style: 'cancel' },
+      {
+        text: 'Đặt hàng',
+        style: 'default',
+        onPress: async () => {
+          try {
+            await dispatch(
+              postCheckTour({
+                id_room: id,
+                id_user: user?.id,
+              }),
+            );
+
+            Toast.show({
+              type: 'success',
+              text1: 'Đặt hàng thành công 🎉',
+              text2: 'Cảm ơn bạn đã đặt tour!',
+              position: 'bottom',
+            });
+
+            // navigation.navigate('Profile');
+          } catch (err) {
+            Toast.show({
+              type: 'error',
+              text1: 'Lỗi đặt hàng ❌',
+              text2: 'Vui lòng thử lại sau.',
+              position: 'bottom',
+            });
+          }
         },
-      ],
-      { cancelable: true },
-    );
-  };
+      },
+    ],
+    { cancelable: true },
+  );
+};
 
   useEffect(() => {
     const fetchTourDetail = async () => {
@@ -86,6 +101,7 @@ export default function TourDetail() {
 
   return (
     <ScrollView style={styles.container}>
+      {/* <Image source={formatImageUrl(tour?.logo)} style={styles.image} /> */}
       <FastImage
         style={styles.image}
         source={{

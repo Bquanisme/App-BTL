@@ -168,7 +168,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appmodules::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appmodules-Debug-1db099cbc6d9265eec02.json",
+					"jsonFile" : "target-appmodules-Debug-491ac90a6c3ed51ea126.json",
 					"name" : "appmodules",
 					"projectIndex" : 0
 				},
@@ -203,7 +203,7 @@
 				{
 					"directoryIndex" : 5,
 					"id" : "react_codegen_rnscreens::@25bcbd507e98d3a854ad",
-					"jsonFile" : "target-react_codegen_rnscreens-Debug-83f9835d6022a93858ca.json",
+					"jsonFile" : "target-react_codegen_rnscreens-Debug-15a5eafab898afb852b9.json",
 					"name" : "react_codegen_rnscreens",
 					"projectIndex" : 0
 				},
@@ -217,7 +217,7 @@
 				{
 					"directoryIndex" : 4,
 					"id" : "react_codegen_safeareacontext::@7984cd80db47aa7b952a",
-					"jsonFile" : "target-react_codegen_safeareacontext-Debug-22641f5836e3fd2138c2.json",
+					"jsonFile" : "target-react_codegen_safeareacontext-Debug-ada3447990dfbc00b053.json",
 					"name" : "react_codegen_safeareacontext",
 					"projectIndex" : 0
 				}
@@ -227,7 +227,7 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/Users/Admin/BTL_APP/android/app/.cxx/Debug/26p6t6m3/x86",
+		"build" : "C:/Users/Admin/BTL_APP/android/app/.cxx/Debug/26p6t6m3/arm64-v8a",
 		"source" : "C:/Users/Admin/BTL_APP/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup"
 	},
 	"version" : 

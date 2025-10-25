@@ -6,7 +6,7 @@ export const hotelHomeData = createAsyncThunk(
   'room/hotelHomeData',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get('room?page=1&perpage=3&search=room');
+      const response = await api.get('room?page=1&perpage=3&type%5B%5D=room');
       return response.data.data.data;
     } catch (error) {
       console.log('API error:', error.message);
@@ -109,6 +109,45 @@ export const login = createAsyncThunk(
   },
 );
 
+export const register = createAsyncThunk(
+  'register',
+  async (payload, { rejectWithValue }) => {
+    try {
+      const res = await api.post('register', payload);
+
+      if (!res.data || !res.data.data) {
+        return rejectWithValue(
+          res.data?.message || 'No data returned from server',
+        );
+      }
+
+      const user = res.data.data;
+      const token = res.data.data?.token || null;
+
+      if (user) await AsyncStorage.setItem('user-data', JSON.stringify(user));
+      if (token) await AsyncStorage.setItem('token', token);
+
+      return { user, token };
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || 'Register failed');
+    }
+  },
+);
+
+export const verify = createAsyncThunk(
+  'register/verify',
+  async ({ email, code }, thunkAPI) => {
+    try {
+      const res = await api.post('register/verify-code', { email, code });
+      return res.data.data;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(
+        err.response?.data?.message || 'verify failed',
+      );
+    }
+  },
+);
+
 const exampleSlice = createSlice({
   name: 'example',
   initialState: {
@@ -123,6 +162,7 @@ const exampleSlice = createSlice({
     status: 'idle',
     loading: false,
     error: null,
+    verifyCode: null,
   },
   reducers: {
     logout: state => {
@@ -220,6 +260,34 @@ const exampleSlice = createSlice({
       })
       .addCase(login.rejected, (state, action) => {
         state.error = action.payload;
+      })
+
+      .addCase(register.pending, state => {
+        state.status = 'loading';
+      })
+      .addCase(register.fulfilled, (state, action) => {
+        state.user = action.payload.user;
+        state.token = action.payload.token;
+        state.status = 'succeeded';
+        state.error = null;
+      })
+
+      .addCase(register.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.payload || 'register failed';
+      })
+
+      .addCase(verify.pending, state => {
+        state.status = 'loading';
+      })
+      .addCase(verify.fulfilled, (state, action) => {
+        state.verifyCode = action.payload;
+        state.status = 'succeeded';
+      })
+
+      .addCase(verify.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.payload || 'Verify failed';
       });
   },
 });

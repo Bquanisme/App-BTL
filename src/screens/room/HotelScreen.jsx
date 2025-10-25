@@ -47,6 +47,7 @@ export default function HotelScreen() {
             onPress={() => navigation.navigate('RoomDetail', { id: room.id })}
           >
             <View style={styles.cardRow}>
+              {/* <Image source={formatImageUrl(room?.logo)} style={styles.roomImage} /> */}
               <FastImage
                 style={styles.roomImage}
                 source={{

@@ -168,56 +168,56 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appmodules::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appmodules-Debug-15602f892925b5ff44b4.json",
+					"jsonFile" : "target-appmodules-Debug-f865ceac12cd6bd06032.json",
 					"name" : "appmodules",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 6,
 					"id" : "react_codegen_RNVectorIconsSpec::@479809fae146501fd34d",
-					"jsonFile" : "target-react_codegen_RNVectorIconsSpec-Debug-b47864785fea14cec05e.json",
+					"jsonFile" : "target-react_codegen_RNVectorIconsSpec-Debug-022e2643910fdd504a5c.json",
 					"name" : "react_codegen_RNVectorIconsSpec",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "react_codegen_rnasyncstorage::@1596841e19ec5b9eeffe",
-					"jsonFile" : "target-react_codegen_rnasyncstorage-Debug-6460b7e00160de78e1de.json",
+					"jsonFile" : "target-react_codegen_rnasyncstorage-Debug-0d9e0c9528c0a6cac932.json",
 					"name" : "react_codegen_rnasyncstorage",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 2,
 					"id" : "react_codegen_rngesturehandler_codegen::@39f233abcd2c728bc6ec",
-					"jsonFile" : "target-react_codegen_rngesturehandler_codegen-Debug-59acbf8d14778424229c.json",
+					"jsonFile" : "target-react_codegen_rngesturehandler_codegen-Debug-72cfc22ebf10cf847972.json",
 					"name" : "react_codegen_rngesturehandler_codegen",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 3,
 					"id" : "react_codegen_rnreanimated::@8afabad14bfffa3f8b9a",
-					"jsonFile" : "target-react_codegen_rnreanimated-Debug-ac1059f4a0bd4810686d.json",
+					"jsonFile" : "target-react_codegen_rnreanimated-Debug-19a00ebfa1af43e20512.json",
 					"name" : "react_codegen_rnreanimated",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 5,
 					"id" : "react_codegen_rnscreens::@25bcbd507e98d3a854ad",
-					"jsonFile" : "target-react_codegen_rnscreens-Debug-2ec44f807a1188363306.json",
+					"jsonFile" : "target-react_codegen_rnscreens-Debug-5402b6c06d5087d1d032.json",
 					"name" : "react_codegen_rnscreens",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 7,
 					"id" : "react_codegen_rnworklets::@68f58d84d4754f193387",
-					"jsonFile" : "target-react_codegen_rnworklets-Debug-01b3b780e8566589a1e4.json",
+					"jsonFile" : "target-react_codegen_rnworklets-Debug-80943cf8d05e9c954246.json",
 					"name" : "react_codegen_rnworklets",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 4,
 					"id" : "react_codegen_safeareacontext::@7984cd80db47aa7b952a",
-					"jsonFile" : "target-react_codegen_safeareacontext-Debug-943e9cbb22680d56bf8d.json",
+					"jsonFile" : "target-react_codegen_safeareacontext-Debug-22641f5836e3fd2138c2.json",
 					"name" : "react_codegen_safeareacontext",
 					"projectIndex" : 0
 				}
@@ -227,7 +227,7 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/Users/Admin/BTL_APP/android/app/.cxx/Debug/26p6t6m3/armeabi-v7a",
+		"build" : "C:/Users/Admin/BTL_APP/android/app/.cxx/Debug/26p6t6m3/x86",
 		"source" : "C:/Users/Admin/BTL_APP/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup"
 	},
 	"version" : 

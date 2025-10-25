@@ -1,6 +1,7 @@
 import * as React from 'react';
-import { BottomNavigation } from 'react-native-paper';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import HomeScreen from '../screens/home/HomeScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import ProfileInfo from '../screens/ProfileInfo';
@@ -11,8 +12,9 @@ import TourDetail from '../screens/tour/TourDetail';
 import NewScreen from '../screens/home/NewScreen';
 
 const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
 
-//Navigation
+// Home Stack
 function HomeStack() {
   return (
     <Stack.Navigator>
@@ -26,45 +28,59 @@ function HomeStack() {
       <Stack.Screen name="News" component={NewScreen} />
       <Stack.Screen name="RoomDetail" component={HotelDetail} />
       <Stack.Screen name="TourDetail" component={TourDetail} />
+      <Stack.Screen name="ProfileInfo" component={ProfileInfo} />
     </Stack.Navigator>
   );
 }
 
-//Bottom navigation
-export default function BottomNav() {
-  const [index, setIndex] = React.useState(0);
-  const [routes] = React.useState([
-    {
-      key: 'home',
-      title: 'Home',
-      focusedIcon: 'home',
-      unfocusedIcon: 'home-outline',
-    },
-    {
-      key: 'settings',
-      title: 'Settings',
-      focusedIcon: 'cog',
-      unfocusedIcon: 'cog-outline',
-    },
-    {
-      key: 'profile',
-      title: 'Profile',
-      focusedIcon: 'account',
-      unfocusedIcon: 'account-outline',
-    },
-  ]);
-
-  const renderScene = BottomNavigation.SceneMap({
-    home: HomeStack,
-    settings: SettingsScreen,
-    profile: ProfileInfo,
-  });
-
+// Settings Stack
+function SettingsStack() {
   return (
-    <BottomNavigation
-      navigationState={{ index, routes }}
-      onIndexChange={setIndex}
-      renderScene={renderScene}
-    />
+    <Stack.Navigator>
+      <Stack.Screen
+        name="SettingsMain"
+        component={SettingsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen name="ProfileInfo" component={ProfileInfo} />
+    </Stack.Navigator>
+  );
+}
+
+// Hàm render icon
+const renderTabIcon = (routeName, color, size) => {
+  let iconName;
+  switch (routeName) {
+    case 'Home':
+      iconName = 'home-outline';
+      break;
+    case 'News':
+      iconName = 'newspaper-variant-outline';
+      break;
+    case 'Settings':
+      iconName = 'cog-outline';
+      break;
+    default:
+      iconName = 'circle-outline';
+  }
+  return <Icon name={iconName} color={color} size={size} />;
+};
+
+// Bottom Navigator
+export default function BottomNav() {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: 'gray',
+        tabBarIcon: ({ color, size }) => renderTabIcon(route.name, color, size),
+      })}
+    >
+      {/* ✅ PHẢI DÙNG component={...} */}
+      <Tab.Screen name="Home" component={HomeStack} />
+      <Tab.Screen name="News" component={NewScreen} />
+      <Tab.Screen name="Settings" component={SettingsStack} />
+    </Tab.Navigator>
   );
 }
