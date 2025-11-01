@@ -10,6 +10,11 @@ import HotelDetail from '../screens/room/HotelDetail';
 import TourScreen from '../screens/tour/TourScreen';
 import TourDetail from '../screens/tour/TourDetail';
 import NewScreen from '../screens/home/NewScreen';
+import HelpScreen from '../screens/HelpScreen';
+import ShoppingScreen from '../screens/ShoppingScreen';
+import OrderDetail from '../screens/OrderDetail';
+import EditProfileScreen from '../screens/EditProfileScreen'
+import ChangePasswordScreen from '../screens/ChangePasswordScreen'
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -40,9 +45,16 @@ function SettingsStack() {
       <Stack.Screen
         name="SettingsMain"
         component={SettingsScreen}
-        options={{ headerShown: false }}
+        options={{ 
+          headerShown: false, 
+        }}
       />
+      <Stack.Screen name="Shopping" component={ShoppingScreen} />
+      <Stack.Screen name="OrderDetail" component={OrderDetail} />
+      <Stack.Screen name="Help" component={HelpScreen} />
       <Stack.Screen name="ProfileInfo" component={ProfileInfo} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+      <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
     </Stack.Navigator>
   );
 }
@@ -77,7 +89,6 @@ export default function BottomNav() {
         tabBarIcon: ({ color, size }) => renderTabIcon(route.name, color, size),
       })}
     >
-      {/* ✅ PHẢI DÙNG component={...} */}
       <Tab.Screen name="Home" component={HomeStack} />
       <Tab.Screen name="News" component={NewScreen} />
       <Tab.Screen name="Settings" component={SettingsStack} />

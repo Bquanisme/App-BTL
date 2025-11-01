@@ -13,12 +13,22 @@ import FastImage from 'react-native-fast-image';
 import api, { formatImageUrl } from '../../api/api';
 import { Button } from 'react-native-paper';
 import { useDispatch } from 'react-redux';
+import HotelDialog from './HotelDialog'
 
 export default function TourDetail() {
   const route = useRoute();
   const { id } = route.params; // Lấy id từ navigate
   const [loading, setLoading] = useState(true);
   const [room, setRoom] = useState(null);
+  const [open, setOpen] = useState(false);
+
+  const handleOpen = () => {
+    setOpen(true)
+  }
+
+  const handleClose = () => {
+    setOpen(false)
+  }
 
   const dispatch = useDispatch();
 
@@ -38,25 +48,6 @@ export default function TourDetail() {
 
     fetchRoomDetail();
   }, [id]);
-
-    const handleSubmitCheck = () => {
-      Alert.alert('Xác nhận đặt hàng', 'Bạn có chắc muốn đặt hàng?', [
-        { text: 'Hủy', style: 'cancel' },
-        {
-          text: 'Đăng xuất',
-          style: 'destructive',
-          onPress: async () => {
-            // await dispatch(logout());
-            // navigation.reset({
-            //   index: 0,
-            //   routes: [{ name: 'Profile' }],
-            // });
-          },
-        },
-      ]);
-    };
-
-  //   console.log(room);
 
   if (loading) {
     return (
@@ -92,11 +83,12 @@ export default function TourDetail() {
         <Text style={styles.description}>{room?.description}</Text>
         <Text style={styles.description2}>{room?.categories?.description}</Text>
         <View style={styles.chipRow}>
-          <Button mode="contained" style={styles.chipBtn}>
+          <Button mode="contained" style={styles.chipBtn} onPress={handleOpen}>
             Đặt hàng
           </Button>
         </View>
       </View>
+      <HotelDialog open={open} handleClose={handleClose} id={id}/>
     </ScrollView>
   );
 }

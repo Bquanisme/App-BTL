@@ -11,6 +11,7 @@ import Room from '../../assets/room15.jpg';
 import Tour from '../../assets/tour-duth1.jpg';
 import New from '../../assets/night2.jpg';
 import { TouchableOpacity } from 'react-native';
+import FastImage from 'react-native-fast-image';
 
 export default function HomeScreen() {
   const dispatch = useDispatch();
@@ -27,7 +28,12 @@ export default function HomeScreen() {
     <ScrollView style={styles.container}>
       {/* Banner + text absolute */}
       <View style={styles.bannerWrapper}>
-        <Image source={Banner} style={styles.img} />
+        {/* <Image source={Banner} style={styles.img} /> */}
+        <FastImage
+          style={styles.img}
+          source={Banner}
+          resizeMode={FastImage.resizeMode.cover}
+        />
         <Text style={styles.bannerText}>
           Chào mừng: {user?.display_name || 'Khách'}
         </Text>
@@ -40,7 +46,12 @@ export default function HomeScreen() {
             onPress={() => navigation.navigate('Room')}
             activeOpacity={0.7}
           >
-            <Image source={Room} style={styles.icon} />
+            {/* <Image source={Room} style={styles.icon} /> */}
+            <FastImage
+              style={styles.icon}
+              source={Room}
+              resizeMode={FastImage.resizeMode.cover}
+            />
           </TouchableOpacity>
           <Text style={styles.btnLabel}>Khách sạn</Text>
         </View>
@@ -51,22 +62,14 @@ export default function HomeScreen() {
             onPress={() => navigation.navigate('Tour')}
             activeOpacity={0.7}
           >
-            <Image source={Tour} style={styles.icon} />
+            {/* <Image source={Tour} style={styles.icon} /> */}
+            <FastImage
+              style={styles.icon}
+              source={Tour}
+              resizeMode={FastImage.resizeMode.cover}
+            />
           </TouchableOpacity>
           <Text style={styles.btnLabel}>Du lịch</Text>
-        </View>
-      </View>
-
-      <View style={styles.containerBtn}>
-        <View style={styles.btnGroup}>
-          <TouchableOpacity
-            style={styles.circleButton3}
-            onPress={() => navigation.navigate('News')}
-            activeOpacity={0.7}
-          >
-            <Image source={New} style={styles.icon} />
-          </TouchableOpacity>
-          <Text style={styles.btnLabel}>Tin tức</Text>
         </View>
       </View>
 
@@ -90,11 +93,16 @@ export default function HomeScreen() {
               <Card key={item.id} style={styles.tourCard}>
                 {/* Content */}
                 <View style={styles.row}>
-                  <Image
+                  <FastImage
+                    style={styles.tourImg}
+                    source={{ uri: formatImageUrl(item?.logo) }}
+                    resizeMode={FastImage.resizeMode.cover}
+                  />
+                  {/* <Image
                     source={{ uri: formatImageUrl(item?.logo) }}
                     style={styles.tourImg}
                     resizeMode="cover"
-                  />
+                  /> */}
 
                   {/* Text Info */}
                   <View style={styles.tourContent}>

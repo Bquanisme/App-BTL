@@ -11,6 +11,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { hotelHomeData } from '../../redux/sliceExample';
 import { formatImageUrl } from '../../api/api';
 import BgImage from '../../assets/roomBanner.jpg';
+import FastImage from 'react-native-fast-image';
 
 const HotelShow = () => {
   const dispatch = useDispatch();
@@ -38,10 +39,15 @@ const HotelShow = () => {
           ) : (
             hotelData.map(room => (
               <Card key={room?.id} style={styles.hotelCard}>
-                <Image
+                {/* <Image
                   source={{ uri: formatImageUrl(room?.logo) }}
                   style={styles.hotelImg}
                   resizeMode="cover"
+                /> */}
+                <FastImage
+                  source={{ uri: formatImageUrl(room?.logo) }}
+                  style={styles.hotelImg}
+                  resizeMode={FastImage.resizeMode.cover}
                 />
                 <Card.Content style={styles.roomName}>
                   <Text style={styles.hotelTitle}>{room?.name}</Text>

@@ -48,8 +48,8 @@ export default function TourDetail() {
             Toast.show({
               type: 'success',
               text1: 'Đặt hàng thành công 🎉',
-              text2: 'Cảm ơn bạn đã đặt tour!',
-              position: 'bottom',
+              text2: 'Cảm ơn bạn đã đặt tour! Tour đã được chuyển vào giỏ hàng',
+              position: 'top',
             });
 
             // navigation.navigate('Profile');
@@ -58,7 +58,7 @@ export default function TourDetail() {
               type: 'error',
               text1: 'Lỗi đặt hàng ❌',
               text2: 'Vui lòng thử lại sau.',
-              position: 'bottom',
+              position: 'top',
             });
           }
         },

@@ -22,6 +22,11 @@ export default function HotelScreen() {
     <ScrollView style={styles.container}>
       <View style={styles.bannerWrapper}>
         <Image source={RoomIcon} style={styles.bannerImage} />
+        {/* <FastImage
+          style={styles.bannerImage}
+          source={{RoomIcon}}
+          resizeMode={FastImage.resizeMode.cover}
+        /> */}
         <Text style={styles.bannerText}>
           Chào mừng đến với room, {user?.display_name || 'Khách'}
         </Text>

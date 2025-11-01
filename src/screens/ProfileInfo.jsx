@@ -40,7 +40,13 @@ export default function ProfileInfo() {
           await dispatch(logout());
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Profile' }],
+            routes: [{ name: 'Login' }],
+          });
+          Toast.show({
+            type: 'success',
+            text1: 'Đăng xuất thành công 🎉',
+            text2: 'Bạn đã đăng xuất!',
+            position: 'top',
           });
         },
       },
@@ -94,10 +100,18 @@ export default function ProfileInfo() {
       <View style={styles.actionRow}>
         <TouchableOpacity
           style={[styles.button, styles.opacity]}
-          onPress={() => Alert.alert('Tính năng đang phát triển')}
+          onPress={() => navigation.navigate('EditProfile')}
         >
           <Icon name="create-outline" size={20} color="#fff" />
           <Text style={styles.buttonText}>Chỉnh sửa trang cá nhân</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.button, styles.opacity3]}
+          onPress={() => navigation.navigate('ChangePassword')}
+        >
+          <Icon name="create-outline" size={20} color="#fff" />
+          <Text style={styles.buttonText}>Thay đổi mật khẩu</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -171,5 +185,8 @@ const styles = StyleSheet.create({
   },
   opacity2: {
     backgroundColor: '#E53935',
+  },
+  opacity3: {
+    backgroundColor: '#e5a735ff',
   },
 });

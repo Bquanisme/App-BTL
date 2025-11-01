@@ -75,10 +75,10 @@ const SettingsScreen = () => {
           onPress={() => navigation.navigate('ProfileInfo')}
         />
         <SettingItem
-          icon="notifications-outline"
-          title="Thông báo"
-          subtitle="Âm thanh, rung, ưu tiên"
-          onPress={() => navigation.navigate('Notifications')}
+          icon="cart-outline"
+          title="Giỏ hàng"
+          subtitle="Thông tin các đơn đặt hàng của bạn"
+          onPress={() => navigation.navigate('Shopping')}
         />
       </View>
 
@@ -86,7 +86,7 @@ const SettingsScreen = () => {
         <SettingItem
           icon="help-circle-outline"
           title="Trợ giúp & Hỗ trợ"
-          subtitle="Trung tâm trợ giúp, báo cáo sự cố"
+          subtitle="Trung tâm trợ giúp, hỗ trợ người dùng"
           onPress={() => navigation.navigate('Help')}
         />
         <SettingItem

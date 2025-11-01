@@ -54,6 +54,19 @@ export const fetchAllTour = createAsyncThunk(
   },
 );
 
+export const postCheckRoom = createAsyncThunk(
+  'order/postCheckRoom',
+  async (payload, { rejectWithValue }) => {
+    try {
+      const response = await api.post('order/booking-room', payload);
+      return response.data.data;
+    } catch (error) {
+      console.log('API error:', error.message);
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  },
+);
+
 export const postCheckTour = createAsyncThunk(
   'order/postCheckTour',
   async (payload, { rejectWithValue }) => {
@@ -83,6 +96,88 @@ export const fetchDetailUser = createAsyncThunk(
       return rejectWithValue(error.response?.data || error.message);
     }
   },
+);
+
+//danh sach dat don
+export const getListOrder = createAsyncThunk('order/list-order', async (_, thunkAPI) => {
+  try {
+    const res = await api.get(`order/list-order`);
+    return res.data.data.data
+  } 
+  catch (err) {
+    return thunkAPI.rejectWithValue(err.response?.data?.message || 'GET LIST data failed');
+  }
+});
+
+//Huy order
+export const BookingDelete = createAsyncThunk(
+  'order/cancel',
+  async ({ id }, thunkAPI) => {
+    try {
+      const res = await api.post(`order/cancel/${id}`, { id });
+      return { id }; 
+    } catch (err) {
+      const message =
+        err.response?.data?.message || 'Hủy đơn hàng thất bại';
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
+
+//edit user
+export const postEditUser = createAsyncThunk(
+  "user/update",
+  async ({ id, data }, thunkAPI) => {
+    try {
+      const formData = new FormData();
+
+      Object.keys(data).forEach((key) => {
+        const value = data[key];
+        if (value !== null && value !== undefined) {
+          if (key === "image_data" && (value.uri || value instanceof File)) {
+            formData.append(key, {
+              uri: value.uri,
+              name: value.fileName || "avatar.jpg",
+              type: value.type || "image/jpeg",
+            });
+          } else {
+            formData.append(key, value);
+          }
+        }
+      });
+
+      const res = await api.post(`user/update/${id}`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+
+      return res.data.data;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(
+        err.response?.data?.message || "Cập nhật thông tin người dùng thất bại!"
+      );
+    }
+  }
+);
+
+
+//edit passworduser
+export const postEditPasswordUser = createAsyncThunk(
+  'user/updatePassword',
+  async ({ id, password, newPassword }, thunkAPI) => {
+    try {
+      const res = await api.post(`user/updatePs/${id}`, {
+        password,
+        newPassword,
+      });
+      console.log('✅ Response:', res.data);
+      return res.data;
+    } catch (err) {
+      console.log('❌ Error:', err.response?.data || err.message);
+      return thunkAPI.rejectWithValue(
+        err.response?.data?.message || 'Cập nhật mật khẩu thất bại'
+      );
+    }
+  }
 );
 
 export const login = createAsyncThunk(
@@ -157,6 +252,10 @@ const exampleSlice = createSlice({
     allTourData: [],
     detailUser: [],
     checkTour: [],
+    checkRoom: [],
+    listOrder: [],
+    userEdit: [],
+    userUpdatePassword: [],
     user: null,
     token: null,
     status: 'idle',
@@ -240,6 +339,18 @@ const exampleSlice = createSlice({
         state.loading = false;
       })
 
+      // Check Room
+      .addCase(postCheckRoom.pending, state => {
+        state.loading = true;
+      })
+      .addCase(postCheckRoom.fulfilled, (state, action) => {
+        state.loading = false;
+        state.checkRoom = action.payload;
+      })
+      .addCase(postCheckRoom.rejected, state => {
+        state.loading = false;
+      })
+
       // DetailUser
       .addCase(fetchDetailUser.pending, state => {
         state.loading = true;
@@ -250,6 +361,60 @@ const exampleSlice = createSlice({
       })
       .addCase(fetchDetailUser.rejected, state => {
         state.loading = false;
+      })
+
+      //All Order
+      .addCase(getListOrder.pending, state => {
+        state.loading = true;
+      })
+      .addCase(getListOrder.fulfilled, (state, action) => {
+        state.loading = false;
+        state.listOrder = action.payload;
+      })
+      .addCase(getListOrder.rejected, state => {
+        state.loading = false;
+      })
+
+      //Delete Order
+      .addCase(BookingDelete.pending, (state) => {
+          state.status = 'loading'
+      })
+      .addCase(BookingDelete.fulfilled, (state, action) => {
+          state.status = 'succeeded';
+          state.listOrder = state.listOrder.filter(item => item.id !== action.payload.id);
+          state.error = null;
+      })
+      .addCase(BookingDelete.rejected, (state, action) => {
+          state.status = 'falled'
+          state.error = action.payload;
+      })
+
+      //Edit user
+      .addCase(postEditUser.pending, (state) => {
+          state.status = 'loading'
+      })
+      .addCase(postEditUser.fulfilled, (state, action) => {
+          state.status = 'succeeded';
+          state.userEdit = action.payload;
+          state.error = null;
+      })
+      .addCase(postEditUser.rejected, (state, action) => {
+          state.status = 'falled'
+          state.error = action.payload;
+      })
+
+      //Edit password
+      .addCase(postEditPasswordUser.pending, (state) => {
+          state.status = 'loading'
+      })
+      .addCase(postEditPasswordUser.fulfilled, (state, action) => {
+          state.status = 'succeeded';
+          state.userUpdatePassword = action.payload;
+          state.error = null;
+      })
+      .addCase(postEditPasswordUser.rejected, (state, action) => {
+          state.status = 'falled'
+          state.error = action.payload;
       })
 
       // login

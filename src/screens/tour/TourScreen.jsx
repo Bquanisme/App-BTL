@@ -22,6 +22,7 @@ export default function TourScreen() {
     <ScrollView style={styles.container}>
       <View style={styles.bannerWrapper}>
         <Image source={TourIcon} style={styles.bannerImage} />
+        
         <Text style={styles.bannerText}>
           Chào mừng đến với tour, {user?.display_name || 'Khách'}
         </Text>
